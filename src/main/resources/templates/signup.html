@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en"
+    xmlns:th="http://www.thymleaf.org"
+    xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cats - Sign Up</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+    <section class="sec-form">
+        <h2 class="sec-form__title">Sign Up</h2>
+
+        <form class="sec-form__form" th:action="@{/signup}" method="post">
+            <div class="sec-form__grp">
+                <label class="sec-form__label">Username</label>
+                <input class="sec-form__input" type="text" name="username" required/>
+            </div>
+
+            <div class="sec-form__grp">
+                <label class="sec-form__label">Password</label>
+                <input class="sec-form__input" type="password" name="password" required/>
+            </div>
+
+            <button class="sec-form__btn" type="submit">Signup</button>
+        </form>
+    </section>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en"
+    xmlns:th="http://www.thymleaf.org"
+    xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cats - Home</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+    <header class="header">
+        <h2 class="header__title">Cats</h2>
+        <nav class="header__links">
+            <a class="header__link" href="/">Home</a>
+            <a class="header__link  header__link--active" href="#">Cats</a>
+        </nav>
+
+        <div class="header__auth" sec:authorize="!isAuthenticated()">
+            <a class="header__login" th:href="@{/login}">Sign In</a>
+            <a class="header__signup" th:href="@{/signup}">Sign Up</a>
+        </div>
+
+        <div class="header__auth" sec:authorize="isAuthenticated()">
+            <p class="header__usrnm" th:text="${#authentication.name}"></p>
+            <form th:action="@{/logout}" method="post">
+                <button class="header__logout" type="submit">Logout</button>
+            </form>
+        </div>
+    </header>
+    <main class="main">
+        <a class="add-cat-link" th:href="@{/cats/add}" sec:authorize="isAuthenticated()">Add New Cat</a>
+
+        <form class="cats-form" th:action="@{/cats}" method="get">
+            <input class="cats-form__name"
+                type="text"
+                name="name"
+                placeholder="Search by name"
+                th:value="${name}"
+            >
+            <label class="cats-form__mine">
+                <input type="checkbox" name="mine" th:checked="${mine}">
+                Only my cats
+            </label>
+            <button class="cats-form__btn" type="submit">Filter</button>
+            <a class="cats-form__clear" th:href="@{/cats}">Clear</a>
+        </form>
+
+        <section class="cats">
+
+            <article class="cat-card" th:each="cat : ${cats}">
+                <img class="cat-card__img" th:src="${cat.imageUrl}">
+                <p class="cat-card__name" th:text="${cat.name}"></p>
+                <p class="cat-card__age" th:text="|${cat.age} years old|"></p>
+                <p class="cat-card__own" th:text="|Owner: ${cat.owner.username}|"></p>
+                
+                <div sec:authorize="isAuthenticated()">
+                    <div class="cat-card__btns" th:if="${#authentication.name == cat.owner.username}">
+                        <a class="cat-card__edit" th:href="@{'/cats/edit/' + ${cat.id}}">Edit</a>
+                        <form th:action="@{'/cats/delete/' + ${cat.id}}" method="post" style="display:inline;"
+                            onsubmit="return confirm('Are you SURE that you want to delete this Cat?');">
+                            <button class="cat-card__dlt" type="submit">Delete</button>
+                        </form>
+                    </div>
+                </div>
+            </article>
+
+        </section>
+    </main>
+</body>
+</html>

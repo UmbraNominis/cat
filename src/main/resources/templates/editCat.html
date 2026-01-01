@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en"
+    xmlns:th="http://www.thymleaf.org"
+    xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cats - Add Cat</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+    <section class="sec-form">
+        <h2 class="sec-form__title">Edit a Cat</h2>
+
+        <form class="sec-form__form" th:action="@{/cats/edit}" method="post" enctype="multipart/form-data">
+            <input type="hidden" name="id" th:value="${cat.id}" />
+            
+            <div class="sec-form__grp">
+                <label class="sec-form__label">Name</label>
+                <input class="sec-form__input" type="text" name="name" th:value="${cat.name}" required/>
+            </div>
+
+            <div class="sec-form__grp">
+                <label class="sec-form__label">Age</label>
+                <input class="sec-form__input" type="number" name="age" th:value="${cat.age}" required/>
+            </div>
+
+            <div class="sec-form__grp">
+                <label class="sec-form__label">Image</label>
+                <input class="sec-form__input" type="file" name="imageFile" accept="image/*"/>
+            </div>
+
+            <button class="sec-form__btn" type="submit">Edit Cat</button>
+        </form>
+    </section>
+</body>
+</html>

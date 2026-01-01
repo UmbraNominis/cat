@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en"
+    xmlns:th="http://www.thymleaf.org"
+    xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cats - Home</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+    <header class="header">
+        <h2 class="header__title">Cats</h2>
+        <nav class="header__links">
+            <a class="header__link header__link--active" href="#">Home</a>
+            <a class="header__link" href="/cats">Cats</a>
+        </nav>
+
+        <div class="header__auth" sec:authorize="!isAuthenticated()">
+            <a class="header__login" th:href="@{/login}">Sign In</a>
+            <a class="header__signup" th:href="@{/signup}">Sign Up</a>
+        </div>
+
+        <div class="header__auth" sec:authorize="isAuthenticated()">
+            <p class="header__usrnm" th:text="${#authentication.name}"></p>
+            <form th:action="@{/logout}" method="post">
+                <button class="header__logout" type="submit">Logout</button>
+            </form>
+        </div>
+    </header>
+    <main class="main">
+        <section class="hero">
+            <h1 class="hero__title">Post your Cat to the Web</h1>
+        </section>
+    </main>
+</body>
+</html>
